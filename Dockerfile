@@ -1,3 +1,4 @@
+
 # =========================================================
 # Stage 1: Build custom n8n node
 # =========================================================
@@ -21,6 +22,9 @@ RUN mkdir -p /build/node_modules && \
 
 # Copy custom node
 COPY . /build/node_modules/n8n-nodes-puppeteer
+
+# Skip Puppeteer browser download during build
+ENV PUPPETEER_SKIP_DOWNLOAD=true
 
 # Install dependencies and build
 RUN cd /build/node_modules/n8n-nodes-puppeteer && \
@@ -65,7 +69,6 @@ RUN ARCH=$(uname -m) && \
 # Chromium
 # ---------------------------------------------------------
 RUN apk add --no-cache \
-#RUN apk add \
     chromium \
     nss \
     glib \
